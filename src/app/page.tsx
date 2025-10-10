@@ -84,7 +84,7 @@ export default function HomePage() {
           🛒 Product Explorer
         </h1>
         <p className="text-center text-gray-700 md:text-lg">
-          Explore amazing products with live search and category filters
+          Explore amazing products with live search and category filter
         </p>
       </header>
 
