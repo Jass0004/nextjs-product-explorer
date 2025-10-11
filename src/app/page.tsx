@@ -1,18 +1,12 @@
 "use client";
 import { useEffect, useState } from "react";
-import {
-  fetchProducts,
-  fetchCategories,
-  searchProducts,
-  fetchProductsByCategory,
-  Product,
-} from "../lib/api";
+import * as api from "../lib/api";
 import SearchBar from "../components/SearchBar";
 import CategoryFilter from "../components/CategoryFilter";
 import ProductList from "../components/ProductList";
 
 export default function HomePage() {
-  const [products, setProducts] = useState<Product[]>([]);
+  const [products, setProducts] = useState<api.Product[]>([]);
   const [categories, setCategories] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -20,8 +14,8 @@ export default function HomePage() {
   useEffect(() => {
     async function loadData() {
       try {
-        const data = await fetchProducts();
-        const cat = await fetchCategories();
+        const data = await api.fetchProducts();
+        const cat = await api.fetchCategories();
         setProducts(data.products);
         setCategories(cat);
       } catch (err) {
@@ -37,7 +31,7 @@ export default function HomePage() {
   const handleSearch = async (query: string) => {
     try {
       setLoading(true);
-      const data = await searchProducts(query);
+      const data = await api.searchProducts(query);
       setProducts(data.products);
     } catch {
       setError("Search failed");
@@ -50,10 +44,10 @@ export default function HomePage() {
     try {
       setLoading(true);
       if (category === "") {
-        const data = await fetchProducts();
+        const data = await api.fetchProducts();
         setProducts(data.products);
       } else {
-        const data = await fetchProductsByCategory(category);
+        const data = await api.fetchProductsByCategory(category);
         setProducts(data.products);
       }
     } catch {
