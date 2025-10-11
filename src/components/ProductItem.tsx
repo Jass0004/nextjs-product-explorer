@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Product } from "../lib/api";
+import { Product } from "../app/api";
 
 interface Props {
   product: Product;

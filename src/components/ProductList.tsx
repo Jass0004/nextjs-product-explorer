@@ -1,4 +1,4 @@
-import { Product } from "../lib/api";
+import { Product } from "../app/api";
 import ProductItem from "./ProductItem";
 
 interface Props {

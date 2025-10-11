@@ -1,9 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
+import * as api from "./api";
 import SearchBar from "../components/SearchBar";
 import CategoryFilter from "../components/CategoryFilter";
 import ProductList from "../components/ProductList";
-import * as api from "./api";
 
 export default function HomePage() {
   const [products, setProducts] = useState<api.Product[]>([]);
